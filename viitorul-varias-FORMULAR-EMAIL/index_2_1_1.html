@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACS Viitorul Variaș - Fotbal Copii | Înscrieri 2013-2022</title>
+<meta name="description" content="ACS Viitorul Variaș în parteneriat cu CSC Variaș. Fotbal pentru copii, grupe 2013-2022. Înscrieri, rezultate, galerie foto. Stadionul Variaș și Sala Variaș.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0f0f0f;color:#fff}
+header{position:sticky;top:0;background:#000;padding:12px 16px;display:flex;gap:10px;align-items:center;z-index:10;flex-wrap:wrap;border-bottom:3px solid #e11d2e}
+header b{font-size:20px}header span{font-size:12px;background:#e11d2e;padding:4px 8px;border-radius:20px}
+nav button{background:#222;color:#fff;border:0;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active{background:#e11d2e}
+.hero{max-width:1100px;margin:16px auto;padding:0 14px}.hero img{width:100%;border-radius:16px;object-fit:contain;background:#000;max-height:520px}
+.beta{background:#ffe600;color:#000;text-align:center;padding:8px;font-weight:bold;font-size:13px}
+section{max-width:1100px;margin:0 auto;padding:18px 14px;display:none}section.active{display:block}
+h1{color:#ff2a3a}h2{color:#ff2a3a;margin-top:28px}
+.card{background:#1c1c1c;border:1px solid #333;border-radius:14px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.photo{background:#1c1c1c;border-radius:14px;overflow:hidden;border:1px solid #333}
+.photo img{width:100%;height:260px;object-fit:contain;background:#000;display:block;cursor:pointer}
+.photo div{padding:10px;font-size:14px}.photo b{color:#ffcc00}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff}
+button.cta{background:#e11d2e;color:#fff;border:0;padding:13px 20px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:16px}
+.slide{position:relative;background:#000;border-radius:16px;overflow:hidden;border:2px solid #e11d2e}
+.slide img{width:100%;height:520px;object-fit:contain;background:#000;display:block}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);padding:12px}
+.arrow{position:absolute;top:45%;background:rgba(255,255,255,.9);color:#000;border:0;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+footer{max-width:1100px;margin:20px auto;padding:16px;text-align:center;color:#aaa;font-size:13px}
+@media(max-width:600px){.slide img{height:340px}.photo img{height:240px}}
+</style></head>
+<body>
+<div class="beta">Versiunea site-ului: v0.9 Beta - Site-ul este încă în lucru și poate prezenta erori vizuale cât și tehnice. Mulțumim pentru înțelegere!</div>
+<header><img src="poze/logo.png" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #e11d2e;background:#fff" alt="Logo ACS Viitorul Variaș"><div><b>ACS VIITORUL VARIAȘ</b><br><small>În parteneriat cu CSC Variaș • v0.9 Beta - În lucru</small></div><span>🔴⚫</span><nav><button onclick="show('acasa',this)" class="active">Acasă</button><button onclick="show('rezultate',this)">Rezultate</button><button onclick="show('inscrieri',this)">Înscrieri</button><button onclick="show('galerie',this)">Galerie Foto</button></nav></header>
+
+<section id="acasa" class="active">
+<div class="hero"><img src="poze/poster.jpg" alt="ACS Viitorul Variaș - Înscrieri"></div>
+<h1>Te așteptăm alături de noi!</h1>
+<p>Dacă îți place fotbalul, vrei să te dezvolți, să înveți și să faci parte dintr-o echipă unită - locul tău e la Viitorul Variaș!</p>
+<button class="cta" onclick="show('inscrieri',document.querySelectorAll('nav button')[2])">⚽ Înscrie-te acum</button>
+<button class="cta" style="background:#222" onclick="show('rezultate',document.querySelectorAll('nav button')[1])">Vezi Rezultate</button>
+<h2>Cine suntem noi?</h2>
+<p>ACS Viitorul Variaș este o echipă de fotbal pentru copii și juniori din Variaș, creată din dragoste pentru fotbal și pentru copii. În parteneriat cu CSC Variaș, ne dorim să creștem o generație de copii sănătoși, disciplinați și pasionați de sport.</p>
+<p>La noi, fiecare copil contează. Indiferent dacă este la primul antrenament sau joacă de ani de zile, îl primim cu brațele deschise și îl ajutăm să crească pas cu pas. Antrenamentele noastre sunt adaptate vârstei fiecărui copil, de la grupa 2022 până la grupa 2013, astfel încât fiecare să învețe în ritmul lui, să se distreze și să prindă încredere în el.</p>
+<p>Nu ne concentrăm doar pe rezultate și scoruri. Pentru noi cel mai important este ca cei mici să învețe disciplina, respectul, fair-play-ul și spiritul de echipă. Îi învățăm să câștige cu modestie, să piardă cu demnitate și să nu renunțe niciodată.</p>
+<p>Participăm la competiții oficiale, turnee și meciuri amicale, unde copiii noștri au ocazia să-și arate talentul, să lege prietenii și să trăiască emoția adevărată a fotbalului.</p>
+<h2>De ce Viitorul Variaș?</h2>
+<p>Pentru că la noi copilul tău nu este doar un număr pe o listă. Este parte dintr-o echipă. La fiecare antrenament învață ceva nou: cum să dribleze, cum să paseze, cum să-și ajute coechipierul și cum să nu renunțe când e greu. Antrenamentele sunt făcute pe grupe de vârstă, de la 2013 la 2022, ca fiecare copil să învețe în ritmul lui, fără presiune, cu bucurie.</p>
+<h2>Ce primește copilul tău la noi?</h2>
+<p>Primește mișcare sănătoasă în fiecare săptămână, prieteni noi și încredere în el. Primește disciplină și respect, dar și multă distracție. Primește șansa să joace în meciuri amicale și turnee adevărate, cum sunt cele de la Salonta, Chișineu Criș, Sânnicolau Mare și Sânmihaiu Român. Și primește o a doua familie: echipa Viitorul Variaș.</p>
+<div class="card"><b>Categorii de vârstă:</b> 2013 • 2014 • 2015 • 2016 • 2017 • 2018 • 2019 • 2020 • 2021 • 2022<br><br><b>📍 Locații:</b> Stadionul Variaș, Sala Variaș<br><b>📞 Contact:</b> Bogdan (0749) 106 036 • Alex (0751) 492 092 • Vale (0744) 541 549<br><br><b>Beneficii:</b> Antrenamente adaptate vârstei • Dezvoltare fizică și mentală • Disciplină, respect și fair-play • Participare la competiții oficiale</div>
+<h2>Momente cu echipa</h2>
+<div class="grid" id="momente"></div>
+<h2>Poze - se schimbă automat la 5 secunde</h2>
+<div class="slide"><img id="slideImg" src="poze/poster.jpg"><button class="arrow" style="left:10px" onclick="prevSlide()">‹</button><button class="arrow" style="right:10px" onclick="nextSlide()">›</button><div class="cap" id="slideCap">Poster oficial - ACS Viitorul Variaș</div></div>
+<p style="text-align:center;color:#aaa">Dacă pui mouse-ul pe poză, slideshow-ul se oprește temporar.</p>
+</section>
+
+<section id="rezultate">
+<h1>Rezultate</h1><p>Aici punem pozele de la turnee și locurile obținute de echipele noastre.</p>
+<div class="grid">
+<div class="photo"><img src="poze/amical-sala.jpg"><div><b>Meci Amical cu Sânmihaiu Român</b><br>Grupe U10 + U13 • Meci Amical</div></div>
+<div class="photo"><img src="poze/salonta.jpg"><div><b>Turneul de la Salonta</b><br>U13 • 🥇 Locul 1</div></div>
+<div class="photo"><img src="poze/chisineu-zi.jpg"><div><b>Turneul de la Chișineu Criș</b><br>U10 • Participare la turneu</div></div>
+<div class="photo"><img src="poze/chisineu-noapte.jpg"><div><b>Turneul de la Chișineu Criș</b><br>U10 • Participare la turneu</div></div>
+</div></section>
+
+<section id="inscrieri">
+<h1>Înscrieri</h1><p>Completează formularul. Înscrierea ajunge direct pe emailul echipei (prin Netlify Forms). După ce publici site-ul pe Netlify, activează notificările pe email din Netlify → Forms → Notifications.</p>
+<form name="inscrieri" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/multumim.html">
+<input type="hidden" name="form-name" value="inscrieri"><p style="display:none"><input name="bot-field"></p>
+<label>Nume complet copil*</label><input name="nume" required>
+<label>Anul nașterii / Categorie*</label><select name="categorie" required><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option></select>
+<label>Poziție</label><select name="pozitie"><option>Portar</option><option>Fundaș</option><option>Mijlocaș</option><option>Atacant</option><option>Nu știu încă</option></select>
+<label>Telefon părinte*</label><input name="telefon" required placeholder="07xx xxx xxx">
+<label>Email părinte</label><input name="email" type="email">
+<label>Mesaj</label><textarea name="mesaj" rows="3"></textarea>
+<button class="cta" type="submit">Trimite înscrierea →</button>
+</form>
+<div class="card">Sau sună-ne direct: <b>Bogdan 0749 106 036 • Alex 0751 492 092 • Vale 0744 541 549</b></div>
+</section>
+
+<section id="galerie">
+<h1>Galerie Foto</h1>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cta" onclick="filterG('toate')">Toate</button><button class="cta" style="background:#222" onclick="filterG('craciun')">Festivitatea de Crăciun</button><button class="cta" style="background:#222" onclick="filterG('mamici')">Băieți vs Mămici</button><button class="cta" style="background:#222" onclick="filterG('sannicolau')">Sânnicolau Mare</button></div>
+<div class="grid" id="galerieGrid"></div>
+</section>
+
+<footer>Versiunea site-ului: v0.9 Beta - Site-ul este încă în lucru și poate prezenta erori vizuale cât și tehnice.<br>ACS Viitorul Variaș • Stadionul Variaș • Sala Variaș • Bogdan 0749 106 036 • Alex 0751 492 092 • Vale 0744 541 549</footer>
+<script>
+const photos=[
+{src:'poze/poster.jpg',t:'Poster oficial - ACS Viitorul Variaș',c:'toate'},
+{src:'poze/festivitate-masa.jpg',t:'Festivitatea de Crăciun - Masa festivă',c:'craciun'},
+{src:'poze/festivitate-grup.jpg',t:'Festivitatea de Crăciun - Poză de grup în sală',c:'craciun'},
+{src:'poze/festivitate-rosu.jpg',t:'Festivitatea de Crăciun - Toată echipa în roșu',c:'craciun'},
+{src:'poze/nou1-sala.jpg',t:'Festivitatea de Crăciun - Joc în sală',c:'craciun'},
+{src:'poze/nou2-masa.jpg',t:'Festivitatea de Crăciun - Masa festivă',c:'craciun'},
+{src:'poze/nou3-sala-mare.jpg',t:'Festivitatea de Crăciun - Meci în sală',c:'craciun'},
+{src:'poze/nou6-grup-rosu.jpg',t:'Festivitatea de Crăciun - Poză de grup cu toată echipa',c:'craciun'},
+{src:'poze/nou7-sala-verde.jpg',t:'Festivitatea de Crăciun - Antrenament în sală',c:'craciun'},
+{src:'poze/nou9-brad.jpg',t:'Festivitatea de Crăciun - Copiii lângă brad',c:'craciun'},
+{src:'poze/nou10-grup-sala.jpg',t:'Festivitatea de Crăciun - Poză de grup în sală',c:'craciun'},
+{src:'poze/nou8-baieti-vs-mamici.jpg',t:'Grupa de băieți vs Mămici - Festivitatea de Crăciun',c:'mamici'},
+{src:'poze/nou4-zapada.jpg',t:'Meci Amical cu Sânnicolau Mare - U10 și U13 - Joc în zăpadă',c:'sannicolau'},
+{src:'poze/nou5-zapada-poarta.jpg',t:'Meci Amical cu Sânnicolau Mare - U10 și U13 - Luptă la poartă în zăpadă',c:'sannicolau'},
+{src:'poze/nou11-zapada-sut.jpg',t:'Meci Amical cu Sânnicolau Mare - U10 și U13 - Șut spre poartă în zăpadă',c:'sannicolau'},
+{src:'poze/nou12-zapada-noapte.jpg',t:'Meci Amical cu Sânnicolau Mare - U10 și U13 - Meci în zăpadă, noaptea',c:'sannicolau'},
+{src:'poze/amical-sala.jpg',t:'Meci Amical cu Sânmihaiu Român - U10 + U13',c:'toate'},
+{src:'poze/salonta.jpg',t:'Turneul de la Salonta - U13 - Locul 1',c:'toate'},
+{src:'poze/chisineu-zi.jpg',t:'Turneul de la Chișineu Criș - U10',c:'toate'},
+{src:'poze/chisineu-noapte.jpg',t:'Turneul de la Chișineu Criș - U10 noaptea',c:'toate'},
+];
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function renderG(filter){const g=document.getElementById('galerieGrid');g.innerHTML='';photos.filter(p=>filter==='toate'||p.c===filter||(filter==='craciun'&&p.c==='craciun')).forEach(p=>{g.innerHTML+=`<div class="photo"><img src="${p.src}" onclick="window.open('${p.src}','_blank')"><div>${p.t}</div></div>`})}
+function filterG(f){renderG(f)}
+document.getElementById('momente').innerHTML=photos.slice(0,6).map(p=>`<div class="photo"><img src="${p.src}" onclick="window.open('${p.src}','_blank')"><div>${p.t}</div></div>`).join('');
+renderG('toate');
+let idx=0,timer;function showSlide(i){idx=(i+photos.length)%photos.length;document.getElementById('slideImg').src=photos[idx].src;document.getElementById('slideCap').textContent=photos[idx].t}
+function nextSlide(){showSlide(idx+1)}function prevSlide(){showSlide(idx-1)}
+function start(){timer=setInterval(nextSlide,5000)}function stop(){clearInterval(timer)}
+document.querySelector('.slide').addEventListener('mouseenter',stop);document.querySelector('.slide').addEventListener('mouseleave',start);start();
+</script></body></html>
