@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://viitorul-varias-site.vercel.app/sitemap.xml
