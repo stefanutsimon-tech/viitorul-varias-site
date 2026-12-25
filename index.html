@@ -9,39 +9,6 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-    document.addEventListener('submit', function(e){
-      var form = e.target;
-      if(!form || form.tagName !== 'FORM') return;
-      // Nu lasam React sa blocheze trimiterea
-      e.preventDefault();
-      e.stopPropagation();
-      var data = new FormData(form);
-      // Construim un formular real care trimite la FormSubmit
-      var f = document.createElement('form');
-      f.method = 'POST';
-      f.action = 'https://formsubmit.co/csc.varias.juniori@gmail.com';
-      f.style.display = 'none';
-      data.forEach(function(v, k){
-        var i = document.createElement('input');
-        i.name = k; i.value = v;
-        f.appendChild(i);
-      });
-      var h1 = document.createElement('input');
-      h1.name = '_subject'; h1.value = 'Inscriere noua - Viitorul Varias!';
-      f.appendChild(h1);
-      var h2 = document.createElement('input');
-      h2.name = '_template'; h2.value = 'table';
-      f.appendChild(h2);
-      var h3 = document.createElement('input');
-      h3.name = '_captcha'; h3.value = 'false';
-      f.appendChild(h3);
-      var h4 = document.createElement('input');
-      h4.name = '_next'; h4.value = 'https://viitorul-varias-site.vercel.app/';
-      f.appendChild(h4);
-      document.body.appendChild(f);
-      f.submit();
-    }, true);
-    </script>
+   
   </body>
 </html>
