@@ -9,5 +9,26 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+    document.addEventListener('submit', async function(e){
+      var form = e.target;
+      if(!form || form.tagName !== 'FORM') return;
+      e.preventDefault();
+      var data = new FormData(form);
+      data.append('_subject', 'Inscriere noua - Viitorul Varias!');
+      data.append('_template', 'table');
+      data.append('_captcha', 'false');
+      try{
+        await fetch('https://formsubmit.co/ajax/csc.varias.juniori@gmail.com', {
+          method: 'POST',
+          body: data
+        });
+        alert('Multumim! Inscrierea a fost trimisa! Te sunam noi inapoi.');
+        form.reset();
+      }catch(err){
+        alert('A aparut o eroare. Suna-ne la 0749 106 036.');
+      }
+    });
+    </script>
   </body>
 </html>
