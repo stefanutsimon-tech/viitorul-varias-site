@@ -3,6 +3,7 @@ import {
   ArrowUp, CalendarDays, ChevronLeft, ChevronRight, Handshake,
   MapPin, Phone, ShieldCheck, Heart, Users,
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import logoUrl from './assets/logo.png';
 import posterUrl from './assets/poster.jpg';
 import snow1Url from './assets/snow1.jpg';
@@ -771,6 +772,7 @@ export default function App() {
           <ArrowUp size={26} strokeWidth={2.5} />
         </button>
       )}
+      <Analytics />
     </div>
   );
 }
