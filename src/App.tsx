@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowUp, CalendarDays, ChevronLeft, ChevronRight, Handshake,
-  MapPin, Phone, ShieldCheck, Heart, Users,
+  MapPin, Phone, ShieldCheck, Heart, Users, Facebook, Instagram, Youtube, Megaphone,
 } from 'lucide-react';
 import logoUrl from './assets/logo.png';
 import posterUrl from './assets/poster.jpg';
@@ -28,8 +28,13 @@ import tournament5Url from './assets/tournament5.jpg';
 import tournament6Url from './assets/tournament6.jpg';
 import endTourUrl from './assets/endtour.jpg';
 import './index.css';
+
+
 const EMAIL_ECHIPA = 'csc.varias.juniori@gmail.com';
 const FORM_SUBMIT_URL = `https://formsubmit.co/ajax/${EMAIL_ECHIPA}`;
+const SUPABASE_URL = 'https://myxukpplbnvrnemdxnnn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_loe9D6_uvAMhSDacdG6tjQ_h0xGAA4G';
+
 function PozaDinFolder({ src, alt, className }: { src: string; alt: string; className?: string }) {
   const [lipsa, setLipsa] = useState(false);
   if (lipsa) return null;
@@ -50,7 +55,15 @@ function pozeDinFolder(folder: string, cate: number) {
 const cantonamentPoze = pozeDinFolder('cantonamente', 10);
 const meciuriOficialePoze = pozeDinFolder('meciuri', 17);
 const cantonamentVideo = ['/poze/cantonamente/1.mp4', '/poze/cantonamente/2.mp4'];
+const TEXT_CANTONAMENT = `Am plecat impreuna in cantonament, la Cupa Marii Negre, cu emotii mari si cu chef de fotbal. Am jucat, am ras, am invatat unii de la altii si ne-am intors acasa mai uniti ca o echipa adevarata. A fost o experienta pe care nu o vom uita prea curand.`;
 
+function BannerAcasa() {
+  const [lipsaBanner, setLipsaBanner] = useState(false);
+  if (lipsaBanner) {
+    return <img src={posterUrl} alt="Posterul echipei ACS Viitorul Variaș" className="block h-auto w-full object-contain" />;
+  }
+  return <img src="/poze/banner.jpg" alt="ACS Viitorul Variaș - banner echipa" className="block h-auto w-full object-contain" onError={() => setLipsaBanner(true)} />;
+}
 
 type GuestMessage = { id: string; name: string; message: string; created_at: string };
 
@@ -75,17 +88,59 @@ async function callRecords(action: string, args: Record<string, unknown>) {
 }
 
 async function loadGuestMessages(): Promise<GuestMessage[]> {
-  const data = await callRecords("records.list", { collection: "mesaje_echipa" });
-  const records = Array.isArray(data?.records) ? data.records : [];
-  return records
-    .map((record: { id: string; value?: { name?: unknown; message?: unknown }; created_at?: string }) => ({
-      id: String(record.id),
-      name: typeof record.value?.name === 'string' ? record.value.name : '',
-      message: typeof record.value?.message === 'string' ? record.value.message : '',
-      created_at: typeof record.created_at === 'string' ? record.created_at : '',
-    }))
-    .filter((item: GuestMessage) => item.name && item.message)
-    .sort((a: GuestMessage, b: GuestMessage) => b.created_at.localeCompare(a.created_at));
+  // 1) Incearca Supabase - tabela mesaje (cea creata de tine)
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/mesaje?select=id,name,message,created_at&order=created_at.desc`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    });
+    if (res.ok) {
+      const rows = await res.json();
+      if (Array.isArray(rows)) {
+        return rows.filter((r: any) => r.name && r.message).map((r: any) => ({
+          id: String(r.id),
+          name: String(r.name),
+          message: String(r.message),
+          created_at: typeof r.created_at === 'string' ? r.created_at : '',
+        }));
+      }
+    }
+  } catch {}
+  // 2) Fallback - mesaje salvate local (daca Supabase nu raspunde)
+  try {
+    const raw = localStorage.getItem('viitorul_mesaje_echipa');
+    const arr = raw ? JSON.parse(raw) : [];
+    return arr.filter((r: any) => r?.value?.name && r?.value?.message).map((r: any) => ({
+      id: String(r._id || r.id || Math.random()),
+      name: String(r.value.name),
+      message: String(r.value.message),
+      created_at: String(r.created_at || ''),
+    })).sort((a: GuestMessage, b: GuestMessage) => b.created_at.localeCompare(a.created_at));
+  } catch { return []; }
+}
+
+async function saveGuestMessageSupabase(name: string, message: string): Promise<boolean> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/mesaje`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation',
+      },
+      body: JSON.stringify({ name, message }),
+    });
+    return res.ok;
+  } catch { return false; }
+}
+async function sendGuestMessageEmail(name: string, message: string) {
+  try {
+    await fetch(FORM_SUBMIT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: 'MESAJ NOU pentru echipa - Viitorul Varias!', _template: 'table', _captcha: 'false', Nume: name, Mesaj: message }),
+    });
+  } catch {}
 }
 
 const values = [
@@ -199,13 +254,13 @@ const slides: Slide[] = [
 const groups = ['2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022'];
 
 const contacts = [
-  { name: 'Bogdan', role: 'Contact echipă', phoneDisplay: '0749 106 036', phoneHref: 'tel:+40749106036' },
-  { name: 'Alex', role: 'Contact echipă', phoneDisplay: '0751 492 092', phoneHref: 'tel:+40751492092' },
-  { name: 'Vale', role: 'Contact echipă', phoneDisplay: '0744 541 549', phoneHref: 'tel:+40744541549' },
+  { name: 'Zaica Bogdan', role: 'Antrenor', phoneDisplay: '0749 106 036', phoneHref: 'tel:+40749106036' },
+  { name: 'Soloma Alexandru', role: 'Antrenor', phoneDisplay: '0751 492 092', phoneHref: 'tel:+40751492092' },
+  { name: 'Filip Mihai-Valentin', role: 'Antrenor', phoneDisplay: '0744 541 549', phoneHref: 'tel:+40744541549' },
 ];
 
 export default function App() {
-  const [page, setPage] = useState<'home' | 'results' | 'about' | 'inscriere' | 'cantonamente'>('home');
+  const [page, setPage] = useState<'home' | 'results' | 'about' | 'inscriere' | 'cantonament'>('home');
   const [showTop, setShowTop] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 400);
@@ -258,20 +313,28 @@ export default function App() {
     setSavingMessage(true);
     setMessageStatus('');
     try {
+      // 1) Email catre echipa
+      await sendGuestMessageEmail(name, message);
+      // 2) Salvare in Supabase - tabela mesaje (se vede pe site)
+      const savedSupabase = await saveGuestMessageSupabase(name, message);
+      // 3) Backup local (daca Supabase nu e disponibil momentan)
       try {
-        await fetch(FORM_SUBMIT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'MESAJ NOU pentru echipa - Viitorul Varias!', _template: 'table', _captcha: 'false', 'Nume': name, 'Mesaj': message }),
-        });
-      } catch { }
-      const idempotencyKey = `mesaj-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-      await callRecords("records.create", { collection: "mesaje_echipa", value: { name, message }, idempotency_key: idempotencyKey });
+        const key = 'viitorul_mesaje_echipa';
+        const raw = localStorage.getItem(key);
+        const arr = raw ? JSON.parse(raw) : [];
+        arr.push({ _id: String(Date.now()), value: { name, message }, created_at: new Date().toISOString() });
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch {}
       const loaded = await loadGuestMessages();
-      setMessages(loaded);
+      // Daca Supabase inca nu intoarce mesajul (RLS), arata-l din lista locala
+      if (loaded.length === 0 || !loaded.some((m) => m.name === name && m.message === message)) {
+        setMessages((prev) => [{ id: String(Date.now()), name, message, created_at: new Date().toISOString() }, ...prev]);
+      } else {
+        setMessages(loaded);
+      }
       setGuestName('');
       setGuestText('');
-      setMessageStatus('Mesajul tău a fost trimis pe emailul echipei și salvat pe site. Mulțumim!');
+      setMessageStatus(savedSupabase ? 'Mesajul tău a fost trimis pe emailul echipei și salvat pe site. Mulțumim!' : 'Mesajul tău a fost trimis pe emailul echipei și salvat. Mulțumim!');
     } catch {
       setMessageStatus('Mesajul nu a putut fi salvat. Încearcă din nou.');
     } finally {
@@ -291,7 +354,7 @@ export default function App() {
     setSavingEnrollment(true);
     setEnrollStatus('');
     try {
-      await fetch(FORM_SUBMIT_URL, {
+      await fetch('https://formsubmit.co/ajax/csc.varias.juniori@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
@@ -364,8 +427,8 @@ export default function App() {
   };
   const goResults = () => { setPage('results'); window.setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); };
   const goAbout = () => { setPage('about'); window.setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); };
-  const goCantonamente = () => { setPage('cantonamente'); window.setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); };
   const goInscriere = () => { setPage('inscriere'); window.setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); };
+  const goCantonament = () => { setPage('cantonament'); window.setTimeout(() => { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60); };
   const goSection = (id: string) => {
     if (page !== 'home') { setPage('home'); window.setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }, 120); return; }
     window.setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }, 60);
@@ -388,7 +451,7 @@ export default function App() {
             <button type="button" onClick={() => goHome('acasa')} aria-current={page === 'home' ? 'page' : undefined} className={`min-h-[48px] rounded-full px-3 py-2.5 hover:bg-white/10 sm:px-4 ${page === 'home' ? 'bg-white/10' : ''}`}>Acasă</button>
             <button type="button" onClick={goResults} aria-current={page === 'results' ? 'page' : undefined} className={`min-h-[48px] rounded-full px-3 py-2.5 hover:bg-white/10 sm:px-4 ${page === 'results' ? 'bg-[var(--red)] text-white' : ''}`}>Rezultate</button>
             <button type="button" onClick={goAbout} aria-current={page === 'about' ? 'page' : undefined} className={`min-h-[48px] rounded-full px-3 py-2.5 hover:bg-white/10 sm:px-4 ${page === 'about' ? 'bg-[var(--red)] text-white' : ''}`}>Despre noi</button>
-            <button type="button" onClick={goCantonamente} aria-current={page === 'cantonamente' ? 'page' : undefined} className={`min-h-[48px] rounded-full px-3 py-2.5 hover:bg-white/10 sm:px-4 ${page === 'cantonamente' ? 'bg-[var(--red)] text-white' : ''}`}>Cantonamente</button>
+            <button type="button" onClick={goCantonament} aria-current={page === 'cantonament' ? 'page' : undefined} className={`min-h-[48px] rounded-full px-3 py-2.5 hover:bg-white/10 sm:px-4 ${page === 'cantonament' ? 'bg-[var(--red)] text-white' : ''}`}>Cantonament</button>
             <button type="button" onClick={goInscriere} aria-current={page === 'inscriere' ? 'page' : undefined} className={`min-h-[48px] rounded-full px-3 py-2.5 hover:bg-white/10 sm:px-4 ${page === 'inscriere' ? 'bg-[var(--red)] text-white' : 'bg-[var(--red)] text-white hover:bg-[#b0161e]'}`}>Înscrie-te</button>
           </nav>
         </div>
@@ -534,7 +597,40 @@ export default function App() {
             </div>
           </section>
         </main>
-      ) : page === 'cantonamente' ? (
+      ) : page === 'results' ? (
+        <main>
+          <section className="relative overflow-hidden bg-[var(--ink)]">
+            <div className="absolute inset-0 diagonal-stripes opacity-30" aria-hidden="true" />
+            <div className="absolute left-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
+            <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
+            <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+              <h1 className="font-display text-[clamp(2.8rem,8vw,5rem)] font-extrabold uppercase leading-[0.9]">Rezultate</h1>
+              <p className="mt-3 max-w-2xl text-[22px] font-bold leading-relaxed text-white/90">Turnee și meciuri</p>
+              <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-6">
+                {resultsPhotos.map((photo) => (
+                  <article key={photo.src} className="overflow-hidden rounded-[28px] border-[6px] border-black bg-white text-[#111] shadow-[0_22px_45px_rgba(0,0,0,0.55)] ring-4 ring-[var(--red)]">
+                    <div className="border-b-[6px] border-[var(--red)] bg-black">
+                      <img src={photo.src} alt={photo.alt} className="block h-[320px] w-full object-cover object-[center_35%] sm:h-[360px] lg:h-[340px]" />
+                    </div>
+                    <div className="px-5 py-6 sm:px-6 sm:py-7">
+                      <p className="font-display text-[clamp(1.9rem,5vw,2.5rem)] font-extrabold uppercase leading-[1.02] [overflow-wrap:anywhere]">{photo.result}</p>
+                      <div className="my-4 h-1.5 w-16 rounded-full bg-[var(--red)]" aria-hidden="true" />
+                      <p className="text-[21px] font-extrabold leading-snug text-[var(--red)] [overflow-wrap:anywhere] sm:text-[23px]">{photo.encouragement}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="mt-10 rounded-[28px] border-4 border-white/90 bg-[var(--red)] px-6 py-6 text-center shadow-2xl sm:px-10 sm:py-8">
+                <p className="font-display text-[clamp(1.8rem,6vw,2.8rem)] font-extrabold uppercase leading-[1.05] text-white [overflow-wrap:anywhere]">Indiferent de loc, voi sunteți deja câștigători!</p>
+                <p className="mt-2 text-[20px] font-extrabold text-white [overflow-wrap:anywhere] sm:text-[22px]">Hai, Viitorul Variaș!</p>
+              </div>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <button type="button" onClick={() => goHome('acasa')} className="inline-flex min-h-[60px] items-center justify-center rounded-full bg-[var(--red)] px-8 text-[20px] font-extrabold shadow-xl shadow-red-950/50 hover:bg-[#b0161e]">Înapoi la Acasă</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      ) : page === 'cantonament' ? (
         <main>
           <section className="relative overflow-hidden bg-[var(--ink)]">
             <div className="absolute inset-0 diagonal-stripes opacity-30" aria-hidden="true" />
@@ -588,39 +684,6 @@ export default function App() {
             </div>
           </section>
         </main>
-      ) : page === 'results' ? (
-        <main>
-          <section className="relative overflow-hidden bg-[var(--ink)]">
-            <div className="absolute inset-0 diagonal-stripes opacity-30" aria-hidden="true" />
-            <div className="absolute left-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
-            <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
-            <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-              <h1 className="font-display text-[clamp(2.8rem,8vw,5rem)] font-extrabold uppercase leading-[0.9]">Rezultate</h1>
-              <p className="mt-3 max-w-2xl text-[22px] font-bold leading-relaxed text-white/90">Turnee și meciuri</p>
-              <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-6">
-                {resultsPhotos.map((photo) => (
-                  <article key={photo.src} className="overflow-hidden rounded-[28px] border-[6px] border-black bg-white text-[#111] shadow-[0_22px_45px_rgba(0,0,0,0.55)] ring-4 ring-[var(--red)]">
-                    <div className="border-b-[6px] border-[var(--red)] bg-black">
-                      <img src={photo.src} alt={photo.alt} className="block h-[320px] w-full object-cover object-[center_35%] sm:h-[360px] lg:h-[340px]" />
-                    </div>
-                    <div className="px-5 py-6 sm:px-6 sm:py-7">
-                      <p className="font-display text-[clamp(1.9rem,5vw,2.5rem)] font-extrabold uppercase leading-[1.02] [overflow-wrap:anywhere]">{photo.result}</p>
-                      <div className="my-4 h-1.5 w-16 rounded-full bg-[var(--red)]" aria-hidden="true" />
-                      <p className="text-[21px] font-extrabold leading-snug text-[var(--red)] [overflow-wrap:anywhere] sm:text-[23px]">{photo.encouragement}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <div className="mt-10 rounded-[28px] border-4 border-white/90 bg-[var(--red)] px-6 py-6 text-center shadow-2xl sm:px-10 sm:py-8">
-                <p className="font-display text-[clamp(1.8rem,6vw,2.8rem)] font-extrabold uppercase leading-[1.05] text-white [overflow-wrap:anywhere]">Indiferent de loc, voi sunteți deja câștigători!</p>
-                <p className="mt-2 text-[20px] font-extrabold text-white [overflow-wrap:anywhere] sm:text-[22px]">Hai, Viitorul Variaș!</p>
-              </div>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <button type="button" onClick={() => goHome('acasa')} className="inline-flex min-h-[60px] items-center justify-center rounded-full bg-[var(--red)] px-8 text-[20px] font-extrabold shadow-xl shadow-red-950/50 hover:bg-[#b0161e]">Înapoi la Acasă</button>
-              </div>
-            </div>
-          </section>
-        </main>
       ) : (
       <main>
         <section id="acasa" className="relative overflow-hidden bg-[var(--ink)]">
@@ -643,13 +706,52 @@ export default function App() {
                 <span className="flex items-center gap-2"><MapPin size={19} className="text-[var(--red-bright)]" /> Stadionul Variaș • Sala Variaș</span>
               </div>
             </div>
-            <figure className="animate-rise-3 mx-auto mt-9 max-w-[760px] overflow-hidden rounded-[28px] border-4 border-[var(--red)] bg-black shadow-2xl">
-              <img src={posterUrl} alt="Posterul echipei ACS Viitorul Variaș" className="block h-auto w-full object-contain" />
+            <figure className="animate-rise-3 mx-auto mt-9 max-w-[900px] overflow-hidden rounded-[28px] border-4 border-[var(--red)] bg-black shadow-2xl">
+              <BannerAcasa />
             </figure>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <button type="button" onClick={goInscriere} className="inline-flex min-h-[60px] items-center justify-center rounded-full bg-[var(--red)] px-8 text-[20px] font-extrabold shadow-xl shadow-red-950/50 transition hover:-translate-y-0.5 hover:bg-[#b0161e]">Înscrie-te</button>
-              <button type="button" onClick={() => goSection('galerie')} className="inline-flex min-h-[56px] items-center justify-center rounded-full border-2 border-white/80 px-6 text-[19px] font-extrabold hover:bg-white hover:text-black">Vezi galeria</button>
+          </div>
+        </section>
+
+        {/* ANTRENORI - sub banner */}
+        <section id="antrenori" className="relative overflow-hidden bg-white text-[#111]">
+          <div className="absolute left-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
+          <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+            <div className="rounded-[28px] border-[6px] border-black bg-white px-5 py-7 shadow-[0_22px_45px_rgba(0,0,0,0.55)] ring-4 ring-[var(--red)] sm:px-8 sm:py-8">
+              <h2 className="font-display text-[clamp(2.2rem,7vw,3.6rem)] font-extrabold uppercase leading-[0.9]">Antrenori</h2>
+              <div className="my-4 h-1.5 w-16 rounded-full bg-[var(--red)]" aria-hidden="true" />
+              <p className="text-[18px] font-bold leading-relaxed text-[#333]">Sună direct antrenorul pentru înscrieri sau întrebări.</p>
+              <div className="mt-6 grid gap-4 grid-cols-1">
+                {contacts.map((c) => (
+                  <a key={c.name} href={c.phoneHref} className="flex items-center gap-3 rounded-2xl border-2 border-black/10 bg-[#f7f4f0] p-4 hover:border-[var(--red)]">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--red)] text-white"><Phone size={22} /></span>
+                    <span>
+                      <span className="block font-display text-[21px] font-extrabold uppercase leading-none">{c.name}</span>
+                      <span className="mt-1 block text-[17px] font-bold text-[#333]">{c.role}</span>
+                      <span className="mt-0.5 block text-[18px] font-extrabold text-[var(--red)]">{c.phoneDisplay}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
+          </div>
+        </section>
+        {/* MESAJE - ULTIMELE ANUNTURI - sub antrenori, fara butoane */}
+        <section id="mesaje-anunt" className="relative overflow-hidden bg-[#f7f4f0] text-[#111]">
+          <div className="absolute left-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
+          <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+            <h2 className="font-display text-[clamp(2.2rem,7vw,3.6rem)] font-extrabold uppercase leading-[0.9]">Mesaje <span className="text-[var(--red)]">- Ultimele anunțuri ale clubului</span></h2>
+            <article className="mt-6 rounded-[28px] border-[6px] border-black bg-white px-5 py-7 shadow-[0_22px_45px_rgba(0,0,0,0.35)] ring-4 ring-[var(--red)] sm:px-8 sm:py-8">
+              <div className="flex items-start gap-4">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--red)] text-white"><Megaphone size={28} /></span>
+                <div>
+                  <h3 className="font-display text-[clamp(1.7rem,5vw,2.4rem)] font-extrabold uppercase leading-[1.02]">Înscrieri deschise pentru noul sezon!</h3>
+                  <p className="mt-3 text-[19px] leading-relaxed text-[#333]">Te invităm să faci parte din echipa noastră. Locuri disponibile pentru grupele de copii 2013 - 2022. Antrenamente distractive, prieteni noi și multă mișcare. Indiferent dacă ai mai jucat sau ești la început, te așteptăm cu drag la antrenamente. Pentru înscrieri, sună unul dintre antrenori sau completează formularul de înscriere de pe site.</p>
+                  <button type="button" onClick={goInscriere} className="mt-5 inline-flex min-h-[56px] items-center justify-center rounded-full bg-[var(--red)] px-8 text-[19px] font-extrabold text-white shadow-xl hover:bg-[#b0161e]">ÎNSCRIE-TE ACUM</button>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
         <section id="despre-noi" className="relative overflow-hidden bg-white text-[#111]">
@@ -733,7 +835,7 @@ export default function App() {
           <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-[clamp(2.7rem,8vw,4.4rem)] font-extrabold uppercase leading-[0.9]">Din viața <span className="text-[var(--red)]">echipei</span></h2>
-            <p className="mt-3 max-w-2xl text-[19px] text-white/85">Începem cu posterul echipei, apoi poze reale din meciul amical U10 / U13, jucat pe zăpadă, poze de la Party de Crăciun, de la meciul demonstrativ U10 U13 - Party Crăciun, poze de grup, poze de la turnee, poze de la meciuri oficiale și petrecerea de sfârșit de tur. Fotografia se schimbă singură, iar tu o poți schimba oricând.</p>
+            <p className="mt-3 max-w-2xl text-[19px] text-white/85">Începem cu posterul echipei, apoi poze reale din meciul amical U10 / U13, jucat pe zăpadă, poze de la Party de Crăciun, de la meciul demonstrativ U10 U13 - Party Crăciun, poze de grup, poze de la turnee și petrecerea de sfârșit de tur. Fotografia se schimbă singură, iar tu o poți schimba oricând.</p>
             <div className="mt-8 rounded-[28px] border-[6px] border-black bg-black p-2 shadow-2xl outline outline-[3px] outline-[var(--red)] sm:p-3" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
               <div key={slide} className="animate-slide relative overflow-hidden rounded-[20px] bg-black text-white">
                 <div className="relative h-[360px] w-full overflow-hidden bg-black sm:h-[480px] lg:h-[520px]">
@@ -759,12 +861,13 @@ export default function App() {
             <p className="mt-3 text-center text-[15px] font-semibold text-white/70">{paused ? 'Prezentare oprită temporar' : 'Prezentarea rulează automat, o dată la 5 secunde'}</p>
           </div>
         </section>
+
         <section id="mesaje" className="relative overflow-hidden bg-white text-[#111]">
           <div className="absolute left-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
           <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-            <h2 className="font-display text-[clamp(2.7rem,8vw,4.4rem)] font-extrabold uppercase leading-[0.9]">Mesaje <span className="text-[var(--red)]">pentru echipă</span></h2>
-            <p className="mt-3 max-w-2xl text-[19px] leading-relaxed text-[#444]">Lasă un mesaj de încurajare pentru copii. Mesajele sunt vizibile pentru toți vizitatorii paginii.</p>
+            <h2 className="font-display text-[clamp(2.7rem,8vw,4.4rem)] font-extrabold uppercase leading-[0.9]">Lasă un mesaj <span className="text-[var(--red)]">pentru club</span></h2>
+            <p className="mt-3 max-w-2xl text-[19px] leading-relaxed text-[#444]">Lasă un mesaj de încurajare pentru copii. Mesajele se salvează pe site și ajung și pe emailul echipei. Mesajele sunt vizibile pentru toți vizitatorii paginii.</p>
             <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
               <div className="rounded-[28px] bg-[#111] p-5 text-white sm:p-7">
                 <h3 className="font-display text-[28px] font-extrabold uppercase leading-none">Scrie un mesaj</h3>
@@ -811,9 +914,24 @@ export default function App() {
           </div>
         </div>
       )}
-      <footer className="bg-black px-4 py-4 text-center sm:px-6">
-        <p className="text-[13px] font-semibold leading-snug text-white">ACS Viitorul Variaș - Versiunea 1.1 • cu Cantonamente</p>
-        <p className="mt-1 text-[13px] leading-snug text-white/80">Site în dezvoltare - pot apărea mici probleme. Dacă vezi ceva greșit, spune-ne!</p>
+      <footer className="relative overflow-hidden bg-black text-white">
+        <div className="absolute inset-0 diagonal-stripes opacity-20" aria-hidden="true" />
+        <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img src={logoUrl} alt="Logo ACS Viitorul Variaș" className="h-9 w-9 shrink-0 object-contain" />
+            <span className="min-w-0 leading-tight">
+              <span className="block text-[14px] font-extrabold uppercase tracking-wide">ACS Viitorul <span className="text-[var(--red-bright)]">Variaș</span></span>
+              <span className="block text-[11px] font-semibold text-white/70">Echipă de Fotbal pentru Copii • Variaș • Timiș • România</span>
+            </span>
+          </div>
+          <p className="hidden text-[12px] font-bold tracking-wider text-white/85 md:block">PASIUNE <span className="text-[var(--red-bright)]">|</span> ECHIPĂ <span className="text-[var(--red-bright)]">|</span> VIITOR</p>
+          <div className="flex items-center gap-2">
+            <a href="https://www.facebook.com/share/1FKbeqS2ZD/" target="_blank" rel="noreferrer" aria-label="Facebook ACS Viitorul Variaș" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-[var(--red)]"><Facebook size={16} /></a>
+            <a href="https://www.instagram.com/viitorul_varias" target="_blank" rel="noreferrer" aria-label="Instagram ACS Viitorul Variaș" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-[var(--red)]"><Instagram size={16} /></a>
+            <a href="https://www.youtube.com/@CscVariasjuniori" target="_blank" rel="noreferrer" aria-label="YouTube CSC Variaș Juniori" className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white hover:bg-[var(--red)]"><Youtube size={16} /></a>
+            <span className="ml-1 text-[11px] font-semibold text-white/70">© 2025 ACS Viitorul Variaș</span>
+          </div>
+        </div>
       </footer>
       {showTop && (
         <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Înapoi sus" title="Înapoi sus" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[var(--red)] text-white shadow-2xl shadow-black/50 ring-2 ring-white/90 transition hover:bg-[#b0161e] hover:-translate-y-0.5 active:scale-95">
