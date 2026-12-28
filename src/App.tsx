@@ -23,6 +23,9 @@ import demo3Url from './assets/demo3.jpg';
 import tournament1Url from './assets/tournament1.jpg';
 import tournament2Url from './assets/tournament2.jpg';
 import tournament3Url from './assets/tournament3.jpg';
+import tournament4Url from './assets/tournament4.jpg';
+import tournament5Url from './assets/tournament5.jpg';
+import tournament6Url from './assets/tournament6.jpg';
 import endTourUrl from './assets/endtour.jpg';
 import './index.css';
 const EMAIL_ECHIPA = 'csc.varias.juniori@gmail.com';
@@ -45,6 +48,7 @@ function pozeDinFolder(folder: string, cate: number) {
   return Array.from({ length: cate }, (_, i) => ({ src: `/poze/${folder}/${i + 1}.jpg`, alt: `${folder} - poza ${i + 1}` }));
 }
 const cantonamentPoze = pozeDinFolder('cantonamente', 10);
+const meciuriOficialePoze = pozeDinFolder('meciuri', 17);
 const cantonamentVideo = ['/poze/cantonamente/1.mp4', '/poze/cantonamente/2.mp4'];
 
 
@@ -116,15 +120,20 @@ const demoPhotos: Photo[] = [
   { src: demo3Url, alt: 'Meci demonstrativ U10 U13 - Party Crăciun — echipa în Sala Variaș, poza 3' },
 ];
 const tournamentPhotos: Photo[] = [
-  { src: tournament1Url, alt: 'Poze de la turnee — echipa cu medalii, trofee și diplome, poza 1' },
-  { src: tournament2Url, alt: 'Poze de la turnee — echipa cu medalii, trofee și diplome, poza 2' },
-  { src: tournament3Url, alt: 'Poze de la turnee — echipa cu medalii, trofee și diplome, poza 3' },
+  { src: tournament1Url, alt: 'Turneu Salonta, U13, Locul 1 - echipa cu cupa' },
+  { src: tournament2Url, alt: 'Turneu Chișineu-Criș, U13, Locul 2 - echipa de noapte' },
+  { src: tournament3Url, alt: 'Turneu Chișineu-Criș, U10, Locul 3 - echipa cu medalii' },
+  { src: tournament4Url, alt: 'Turneu Becicherecu Mic, U13, Locul 3 - echipa cu diploma si cupa' },
+  { src: tournament5Url, alt: 'Turneu Sânmihaiu Român, Kids Victory Cup, U10, Locul 2 - echipa cu diploma' },
+  { src: tournament6Url, alt: 'Turneu Becicherecu Mic, U13, Locul 3 - echipa cu banner CURAJ' },
 ];
 type ResultPhoto = Photo & { result: string; encouragement: string };
 const resultsPhotos: ResultPhoto[] = [
-  { src: tournament3Url, alt: 'Poze de la turnee — echipa cu tricouri albastre, cu medalii și cupă', result: 'Locul 1 - Turneu Salonta, U13', encouragement: 'Bravo, campioni! Mândri de voi!' },
-  { src: tournament2Url, alt: 'Poze de la turnee — echipa cu medalii, trofee și diplome, poza 2', result: 'Locul 2 - Chișinău Criș', encouragement: 'Ați luptat până la final, sunteți campioni!' },
-  { src: tournament1Url, alt: 'Poze de la turnee — echipa cu medalii, trofee și diplome, poza 1', result: 'Locul 3 - Chișinău Criș, U10', encouragement: 'Fiecare meci ne face mai puternici! Continuăm împreună!' },
+  { src: tournament1Url, alt: 'Turneu Salonta, U13, Locul 1 - echipa cu cupa', result: 'Locul 1 - Turneu Salonta, U13', encouragement: 'Locul 1 la Salonta. Bravo, campioni! Mândri de voi!' },
+  { src: tournament2Url, alt: 'Turneu Chișineu-Criș, U13, Locul 2 - echipa de noapte', result: 'Locul 2 - Chișineu-Criș, U13', encouragement: 'Locul 2 la Chișineu-Criș. Ați luptat până la final, sunteți campioni!' },
+  { src: tournament5Url, alt: 'Turneu Sânmihaiu Român, Kids Victory Cup, U10, Locul 2 - echipa cu diploma', result: 'Locul 2 - Sânmihaiu Român, Kids Victory Cup, U10', encouragement: 'Locul 2 la Sânmihaiu Român, Kids Victory Cup. Echipă mică, inimă mare. Mândri de voi!' },
+  { src: tournament4Url, alt: 'Turneu Becicherecu Mic, U13, Locul 3 - echipa cu diploma si cupa', result: 'Locul 3 - Becicherecu Mic, U13', encouragement: 'Am dat tot ce am avut pe teren și ne-am întors acasă cu medalii și cu zâmbetul pe buze. Mândri de voi, campioni!' },
+  { src: tournament3Url, alt: 'Turneu Chișineu-Criș, U10, Locul 3 - echipa cu medalii', result: 'Locul 3 - Chișineu-Criș, U10', encouragement: 'Locul 3 la Chișineu-Criș. Fiecare meci ne face mai puternici. Continuăm împreună!' },
 ];
 type AboutPhoto = Photo & { description: string };
 const aboutPhotos: AboutPhoto[] = [
@@ -137,7 +146,7 @@ type Moment = { title: string; description: string; photos: Photo[] };
 const moments: Moment[] = [
   { title: 'Poze cu echipa la antrenamente', description: 'Muncă, zâmbet și prietenie la fiecare antrenament.', photos: demoPhotos.map((photo, i) => ({ src: photo.src, alt: `Poze cu echipa la antrenamente — poza ${i + 1}` })) },
   { title: 'Poze de la turnee', description: 'Emoție, medalii și amintiri de la turnee.', photos: tournamentPhotos.map((photo, i) => ({ src: photo.src, alt: `Poze de la turnee — poza ${i + 1}` })) },
-  { title: 'Poze de la meciuri amicale / oficiale', description: 'Meciuri amicale și oficiale, împreună pe teren.', photos: [...partyPhotos, ...groupPhotos].map((photo, i) => ({ src: photo.src, alt: `Poze de la meciuri amicale / oficiale — poza ${i + 1}` })) },
+  { title: 'Poze de la meciuri amicale / oficiale', description: 'Meciuri amicale și oficiale, împreună pe teren.', photos: [...partyPhotos, ...groupPhotos, ...meciuriOficialePoze].map((photo, i) => ({ src: photo.src, alt: `Poze de la meciuri amicale / oficiale — poza ${i + 1}` })) },
 ];
 
 function MomentSlideshow({ moment, onOpen }: { moment: Moment; onOpen: (photos: Photo[], index: number) => void }) {
@@ -182,6 +191,7 @@ const slides: Slide[] = [
   ...partyPhotos.map((photo, i) => ({ kicker: 'PARTY DE CRĂCIUN', title: `Party de Crăciun ${i + 1}`, caption: 'Party de Crăciun al echipei', image: photo.src, imageAlt: photo.alt })),
   ...demoPhotos.map((photo, i) => ({ kicker: 'MECI DEMONSTRATIV • U10 U13 - PARTY CRĂCIUN', title: `Meci demonstrativ U10 U13 - Party Crăciun ${i + 1}`, caption: 'Meci demonstrativ U10 U13 - Party Crăciun', image: photo.src, imageAlt: photo.alt })),
   ...groupPhotos.map((photo, i) => ({ kicker: 'MECIURI AMICALE / OFICIALE • POZĂ DE GRUP', title: `Meciuri amicale / oficiale - poză de grup ${i + 1}`, caption: 'Meciuri amicale / oficiale - poză de grup', image: photo.src, imageAlt: photo.alt })),
+  ...meciuriOficialePoze.map((photo, i) => ({ kicker: 'MECIURI OFICIALE', title: `Meciuri oficiale ${i + 1}`, caption: 'Meciuri oficiale', image: photo.src, imageAlt: photo.alt })),
   ...tournamentPhotos.map((photo, i) => ({ kicker: 'POZE DE LA TURNEE', title: `Poze de la turnee ${i + 1}`, caption: 'Poze de la turnee', image: photo.src, imageAlt: photo.alt })),
   { kicker: 'PETRECERE DE SFÂRȘIT DE TUR', title: 'Petrecere de sfârșit de tur al campionatului', caption: 'Petrecere de sfârșit de tur al campionatului', image: endTourUrl, imageAlt: 'Petrecere de sfârșit de tur al campionatului — echipa la masă' },
 ];
@@ -533,12 +543,12 @@ export default function App() {
             <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
               <p className="text-[16px] font-extrabold uppercase tracking-[0.2em] text-[var(--red-bright)]">Cantonamente</p>
               <h1 className="mt-2 font-display text-[clamp(2.8rem,8vw,5rem)] font-extrabold uppercase leading-[0.9]">Cantonament</h1>
-              <p className="mt-3 max-w-3xl text-[21px] font-bold leading-relaxed text-white/90">Zilele în care devenim mai mult decât o echipă. Ne trezim împreună, ne antrenăm împreună, râdem împreună.</p>
+              <p className="mt-3 max-w-3xl text-[21px] font-bold leading-relaxed text-white/90">Cantonamentul e cea mai frumoasă parte din an. Plecăm împreună, ne antrenăm, jucăm la Cupa Mării Negre, mergem la plajă și ne întoarcem acasă mai uniți ca niciodată.</p>
               <div className="mt-9 grid gap-6 lg:grid-cols-2">
                 <article className="rounded-[28px] border-[6px] border-black bg-white px-6 py-7 text-[#111] shadow-[0_22px_45px_rgba(0,0,0,0.55)] ring-4 ring-[var(--red)] sm:px-8">
                   <h2 className="font-display text-[clamp(1.9rem,5vw,2.5rem)] font-extrabold uppercase leading-[1.02]">Ce facem în cantonament</h2>
                   <div className="my-4 h-1.5 w-16 rounded-full bg-[var(--red)]" aria-hidden="true" />
-                  <p className="text-[20px] leading-relaxed text-[#333]">Dimineața ne antrenăm serios, la prânz ne odihnim și mâncăm împreună, iar seara stăm la povești, la jocuri și la filmulețe cu faze din meciuri. Aici învățăm să ne ascultăm, să ne ajutăm și să nu renunțăm când e greu.</p>
+                  <p className="text-[20px] leading-relaxed text-[#333]">Dimineața ne trezim devreme, ne antrenăm serios și jucăm meciuri tari, cu echipe din toată țara. După-amiaza mergem la mare, ne bălăcim, ne odihnim. Seara stăm împreună la povești, la jocuri și la râsete. Aici învățăm să ne ascultăm, să ne ajutăm și să nu renunțăm când e greu.</p>
                   <p className="mt-4 text-[20px] leading-relaxed text-[#333]">Nu e doar despre fotbal. E despre prietenie, despre cum ne purtăm unii cu alții și despre amintirile care rămân cu noi mult după ce se termină cantonamentul.</p>
                 </article>
                 <article className="rounded-[28px] border-[6px] border-black bg-white px-6 py-7 text-[#111] shadow-[0_22px_45px_rgba(0,0,0,0.55)] ring-4 ring-[var(--red)] sm:px-8">
@@ -546,16 +556,15 @@ export default function App() {
                   <div className="my-4 h-1.5 w-16 rounded-full bg-[var(--red)]" aria-hidden="true" />
                   <ul className="space-y-3 text-[20px] font-bold leading-snug text-[#333]">
                     <li>• Trezire + înviorare împreună</li>
-                    <li>• Antrenament de dimineață</li>
+                    <li>• Antrenament de dimineață + meciuri la Cupa Mării Negre</li>
                     <li>• Masă + odihnă</li>
-                    <li>• Antrenament / jocuri de echipă</li>
-                    <li>• Seară împreună: povești, jocuri, filmulețe</li>
+                    <li>• Plajă + joacă împreună</li>
+                    <li>• Seară împreună: povești, jocuri, râsete</li>
                   </ul>
                   <p className="mt-4 text-[19px] leading-relaxed text-[#555]">Fiecare copil e supravegheat de antrenori. Părinții primesc poze și noutăți pe parcursul cantonamentului.</p>
                 </article>
               </div>
-              <h2 className="mt-12 font-display text-[clamp(2.2rem,6vw,3.4rem)] font-extrabold uppercase leading-[0.95]">Poze din cantonament <span className="text-[var(--red-bright)]">(10 poze)</span></h2>
-              <p className="mt-2 text-[18px] text-white/70">Pozele se pun din folderul: <span className="font-bold text-white">public/poze/cantonamente/1.jpg … 10.jpg</span> — fără legendă, doar pozele.</p>
+              <h2 className="mt-12 font-display text-[clamp(2.2rem,6vw,3.4rem)] font-extrabold uppercase leading-[0.95]">Poze din cantonament</h2>
               <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 {cantonamentPoze.map((poza) => (
                   <button key={poza.src} type="button" onClick={() => openLightbox(cantonamentPoze.map((p) => ({ src: p.src, alt: p.alt })), cantonamentPoze.findIndex((p) => p.src === poza.src))} className="overflow-hidden rounded-[20px] border-4 border-black bg-black shadow-xl ring-2 ring-[var(--red)]">
@@ -563,8 +572,7 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              <h2 className="mt-12 font-display text-[clamp(2.2rem,6vw,3.4rem)] font-extrabold uppercase leading-[0.95]">Video <span className="text-[var(--red-bright)]">(2 video)</span></h2>
-              <p className="mt-2 text-[18px] text-white/70">Video-urile se pun din folderul: <span className="font-bold text-white">public/poze/cantonamente/1.mp4 și 2.mp4</span></p>
+              <h2 className="mt-12 font-display text-[clamp(2.2rem,6vw,3.4rem)] font-extrabold uppercase leading-[0.95]">Video</h2>
               <div className="mt-6 grid gap-6 md:grid-cols-2">
                 {cantonamentVideo.map((src, i) => (
                   <div key={src} className="overflow-hidden rounded-[24px] border-[6px] border-black bg-black shadow-2xl ring-4 ring-[var(--red)]">
@@ -725,7 +733,7 @@ export default function App() {
           <div className="absolute right-0 top-0 h-full w-2 bg-[var(--red)] sm:w-4" aria-hidden="true" />
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-[clamp(2.7rem,8vw,4.4rem)] font-extrabold uppercase leading-[0.9]">Din viața <span className="text-[var(--red)]">echipei</span></h2>
-            <p className="mt-3 max-w-2xl text-[19px] text-white/85">Începem cu posterul echipei, apoi poze reale din meciul amical U10 / U13, jucat pe zăpadă, poze de la Party de Crăciun, de la meciul demonstrativ U10 U13 - Party Crăciun, poze de grup, poze de la turnee și petrecerea de sfârșit de tur. Fotografia se schimbă singură, iar tu o poți schimba oricând.</p>
+            <p className="mt-3 max-w-2xl text-[19px] text-white/85">Începem cu posterul echipei, apoi poze reale din meciul amical U10 / U13, jucat pe zăpadă, poze de la Party de Crăciun, de la meciul demonstrativ U10 U13 - Party Crăciun, poze de grup, poze de la turnee, poze de la meciuri oficiale și petrecerea de sfârșit de tur. Fotografia se schimbă singură, iar tu o poți schimba oricând.</p>
             <div className="mt-8 rounded-[28px] border-[6px] border-black bg-black p-2 shadow-2xl outline outline-[3px] outline-[var(--red)] sm:p-3" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
               <div key={slide} className="animate-slide relative overflow-hidden rounded-[20px] bg-black text-white">
                 <div className="relative h-[360px] w-full overflow-hidden bg-black sm:h-[480px] lg:h-[520px]">
